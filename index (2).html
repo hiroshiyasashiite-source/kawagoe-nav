@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>川越 紹介元ナビ｜かえりえ南大塚</title>
+<style>
+:root{
+  --ink:#14181f; --sub:#5b6472; --line:#e2e6ec; --bg:#f4f6f9; --card:#ffffff;
+  --kyo:#0f766e; --byo:#b42318; --hok:#6941c6;
+  --done:#16a34a; --accent:#1f5fbf; --accent-d:#17408a;
+  --warn:#b45309; --pill:#eef2f7;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:15px; line-height:1.45; padding-bottom:88px}
+a{color:inherit}
+.top{position:sticky; top:0; z-index:20; background:#0e1420; color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px 10px; box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.top h1{margin:0; font-size:15px; font-weight:800; letter-spacing:.02em; display:flex; align-items:center; gap:8px}
+.top h1 .dot{width:9px;height:9px;border-radius:50%;background:#39d98a;box-shadow:0 0 0 3px rgba(57,217,138,.25)}
+.origin{font-size:11.5px; color:#9fb0c6; margin-top:2px}
+.origin b{color:#e7eefb}
+.cmd{display:flex; gap:8px; margin-top:10px}
+.cmd button{flex:1; border:0; border-radius:11px; padding:11px 8px; font-weight:800; font-size:13px;
+  font-family:inherit; color:#fff; background:#233149; display:flex; flex-direction:column; align-items:center; gap:2px}
+.cmd button .s{font-size:10px; font-weight:600; color:#a9b8cf}
+.cmd button.pri{background:var(--accent)}
+.cmd button.pri:active{background:var(--accent-d)}
+.cmd button:active{filter:brightness(1.12)}
+.progress{display:flex; align-items:center; gap:10px; margin-top:10px; background:#182338; border-radius:11px; padding:9px 12px}
+.ring{--p:0; width:38px;height:38px;border-radius:50%; flex:0 0 38px;
+  background:conic-gradient(#39d98a calc(var(--p)*1%), #2a3853 0); display:grid; place-items:center}
+.ring i{width:28px;height:28px;border-radius:50%;background:#182338; display:grid;place-items:center;
+  font-size:10px; font-weight:800; color:#e7eefb; font-style:normal}
+.pgtext{font-size:12px; color:#cdd8e8}
+.pgtext b{color:#fff; font-size:14px}
+.pgbreak{margin-left:auto; font-size:11px; color:#9fb0c6; text-align:right}
+
+.filters{position:sticky; top:0; z-index:10; background:var(--bg); padding:10px 12px 6px; border-bottom:1px solid var(--line)}
+.search{width:100%; border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px;
+  font-size:15px; font-family:inherit}
+.chips{display:flex; gap:6px; overflow-x:auto; padding:8px 0 2px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1.5px solid var(--line); background:#fff; color:var(--sub);
+  border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:700; font-family:inherit}
+.chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.chip.k.on{background:var(--kyo);border-color:var(--kyo)} .chip.b.on{background:var(--byo);border-color:var(--byo)}
+.chip.h.on{background:var(--hok);border-color:var(--hok)}
+.count{padding:8px 14px 2px; font-size:12px; color:var(--sub)}
+
+.list{padding:6px 12px 12px; display:flex; flex-direction:column; gap:9px}
+.card{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--kyo);
+  border-radius:13px; padding:11px 12px; box-shadow:0 1px 2px rgba(20,24,31,.04)}
+.card.byo{border-left-color:var(--byo)} .card.hok{border-left-color:var(--hok)}
+.card.done{opacity:.62; background:#f6faf6}
+.chead{display:flex; align-items:flex-start; gap:8px}
+.tag{flex:0 0 auto; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; color:#fff; background:var(--kyo); margin-top:2px}
+.tag.byo{background:var(--byo)} .tag.hok{background:var(--hok)}
+.prio{flex:0 0 auto; font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; margin-top:2px}
+.prio.S{background:#fee2e2;color:#b42318} .prio.A{background:#ffedd5;color:#c2410c} .prio.B{background:#fef9c3;color:#a16207}
+.name{font-weight:800; font-size:15.5px; line-height:1.3; flex:1}
+.km{flex:0 0 auto; font-size:12px; font-weight:800; color:var(--accent); margin-top:2px; white-space:nowrap}
+.badge{display:inline-block; font-size:10.5px; font-weight:800; color:var(--warn); background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:1px 6px; margin-top:5px}
+.badge.self{color:#6941c6; background:#f4f0ff; border-color:#e5d9ff}
+.func{font-size:11.5px; color:var(--sub); margin-top:4px}
+.addr{font-size:12.5px; color:var(--sub); margin-top:6px; display:flex; gap:5px}
+.addr .z{color:#94a3b8; font-weight:700; flex:0 0 auto}
+.smemo{font-size:11.5px; color:#7c5b18; background:#fffbeb; border-radius:7px; padding:5px 8px; margin-top:6px}
+.acts{display:flex; gap:7px; margin-top:10px}
+.acts button, .acts a{flex:1; text-align:center; text-decoration:none; border:1.5px solid var(--line);
+  background:#fff; border-radius:10px; padding:10px 6px; font-weight:800; font-size:13px; font-family:inherit; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:5px}
+.acts a.nav{background:var(--accent); color:#fff; border-color:var(--accent)}
+.acts a.nav:active{background:var(--accent-d)}
+.acts a.tel{color:var(--kyo)}
+.acts button.done-btn.on{background:var(--done); color:#fff; border-color:var(--done)}
+.memoline{margin-top:8px; display:none}
+.memoline.open{display:block}
+.memoline textarea{width:100%; border:1.5px solid var(--line); border-radius:9px; padding:8px; font-size:13px; font-family:inherit; resize:vertical; min-height:44px}
+.memo-toggle{font-size:11.5px; color:var(--accent); font-weight:700; margin-top:8px; display:inline-block}
+
+.fab{position:fixed; left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + 12px); z-index:30; display:flex; gap:9px}
+.fab button{flex:1; border:0; border-radius:13px; padding:14px; font-weight:900; font-size:15px; font-family:inherit; color:#fff; background:var(--accent); box-shadow:0 6px 18px rgba(31,95,191,.35)}
+.fab button.ghost{background:#28323f; box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.fab button:active{filter:brightness(1.1)}
+
+.sheet{position:fixed; inset:0; z-index:50; background:rgba(6,10,18,.5); display:none; align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .panel{background:#fff; width:100%; border-radius:18px 18px 0 0; padding:16px 14px calc(env(safe-area-inset-bottom) + 16px); max-height:82vh; overflow:auto}
+.sheet h2{margin:2px 0 4px; font-size:16px}
+.sheet p.note{font-size:12px; color:var(--sub); margin:0 0 12px}
+.ol{counter-reset:s; display:flex; flex-direction:column; gap:6px; margin:0 0 14px}
+.ol .r{display:flex; gap:9px; align-items:center; background:#f6f8fb; border-radius:9px; padding:8px 10px}
+.ol .r .n{counter-increment:s; flex:0 0 24px; width:24px;height:24px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:12px; display:grid; place-items:center}
+.ol .r .n::before{content:counter(s)}
+.ol .r .nm{font-weight:700; font-size:13.5px} .ol .r .km{margin-left:auto; font-size:11.5px; color:var(--accent); font-weight:800}
+.sheet .go{display:block; text-align:center; text-decoration:none; background:var(--accent); color:#fff; font-weight:900; border-radius:12px; padding:14px; font-size:15px}
+.sheet .close{display:block; width:100%; margin-top:8px; border:0; background:#eef2f7; color:var(--sub); font-weight:800; border-radius:12px; padding:12px; font-family:inherit; font-size:14px}
+.sheet textarea.exp{width:100%; height:180px; border:1.5px solid var(--line); border-radius:10px; padding:10px; font-size:12px; font-family:ui-monospace,monospace}
+.rowcfg{display:flex; gap:8px; margin-bottom:12px}
+.rowcfg button{flex:1; border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px; font-weight:700; font-family:inherit; font-size:12.5px}
+.rowcfg button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.empty{text-align:center; color:var(--sub); padding:40px 20px; font-size:13px}
+.hint{font-size:11px;color:#94a3b8;padding:2px 14px 10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span class="dot"></span>川越 紹介元ナビ</h1>
+  <div class="origin">起点：<b id="originName">かえりえ南大塚（拠点）</b></div>
+  <div class="cmd">
+    <button class="pri" id="btnGeo">現在地で近い順<span class="s">GPS/HTTPS必要</span></button>
+    <button id="btnBase">拠点で近い順<span class="s">オフライン可</span></button>
+  </div>
+  <div class="progress">
+    <div class="ring" id="ring"><i id="ringTxt">0%</i></div>
+    <div>
+      <div class="pgtext"><b id="doneN">0</b> / <span id="totalN">0</span> 訪問済</div>
+    </div>
+    <div class="pgbreak" id="pgbreak"></div>
+  </div>
+</header>
+
+<div class="filters">
+  <input class="search" id="q" placeholder="事業所名・住所・地区で検索" autocomplete="off">
+  <div class="chips" id="typeChips">
+    <button class="chip on" data-f="type" data-v="all">すべて</button>
+    <button class="chip k" data-f="type" data-v="居宅">居宅 <span id="cKyo"></span></button>
+    <button class="chip b" data-f="type" data-v="病院">病院 <span id="cByo"></span></button>
+    <button class="chip h" data-f="type" data-v="包括">包括 <span id="cHok"></span></button>
+  </div>
+  <div class="chips" id="stChips">
+    <button class="chip on" data-f="st" data-v="all">訪問：全</button>
+    <button class="chip" data-f="st" data-v="undone">未訪問</button>
+    <button class="chip" data-f="st" data-v="done">訪問済</button>
+    <button class="chip" data-f="prio" data-v="all">優先：全</button>
+    <button class="chip" data-f="prio" data-v="S">S</button>
+    <button class="chip" data-f="prio" data-v="A">A</button>
+    <button class="chip" data-f="prio" data-v="B">B</button>
+  </div>
+</div>
+<div class="count" id="count"></div>
+<div class="list" id="list"></div>
+
+<div class="fab">
+  <button class="ghost" id="btnExport">記録を書き出し</button>
+  <button id="btnRoute">ルート作成</button>
+</div>
+
+<div class="sheet" id="routeSheet">
+  <div class="panel">
+    <h2>ルート作成</h2>
+    <p class="note" id="routeNote"></p>
+    <div class="rowcfg" id="routeScope">
+      <button class="on" data-n="8">近い8件</button>
+      <button data-n="5">近い5件</button>
+      <button data-n="3">近い3件</button>
+    </div>
+    <div class="ol" id="routeList"></div>
+    <a class="go" id="routeGo" target="_blank" rel="noopener">Googleマップでこの順にナビ開始</a>
+    <button class="close" data-close>閉じる</button>
+  </div>
+</div>
+
+<div class="sheet" id="expSheet">
+  <div class="panel">
+    <h2>訪問記録の書き出し</h2>
+    <p class="note">下のテキストはCSV形式です。コピーして事務所のスプレッドシートや台帳に貼れます。</p>
+    <textarea class="exp" id="expText" readonly></textarea>
+    <a class="go" id="expCopy" style="cursor:pointer">クリップボードにコピー</a>
+    <button class="close" data-close>閉じる</button>
+  </div>
+</div>
+
+<div class="hint">※現在地の取得はHTTPSで開いた時のみ有効。ファイルを直接開いた場合は自動で拠点基準になります。ナビは住所で起動するため事業所名の登録有無に左右されません。</div>
+
+<script>
+const RAW=[{"id": "k5", "type": "居宅", "prio": "", "name": "ベストケアプラン 彩", "corp": "（株）tact", "bango": "1170405235", "zone": "A 南大塚・南台", "dist": "南大塚", "addr": "川越市南大塚3-11-25 第三太資ビル201", "navAddr": "埼玉県川越市南大塚3-11-25", "tel": "049-293-8061", "badge": "", "memo": "", "lat": 35.8885, "lng": 139.4585, "km": 0.5}, {"id": "k48", "type": "居宅", "prio": "", "name": "つどい支援事業所 南大塚", "corp": "MCP（株）", "bango": "1170403834", "zone": "A 南大塚・南台", "dist": "南大塚", "addr": "川越市南大塚3-6-7", "navAddr": "埼玉県川越市南大塚3-6-7", "tel": "049-293-7804", "badge": "", "memo": "", "lat": 35.8885, "lng": 139.4585, "km": 0.5}, {"id": "k77", "type": "居宅", "prio": "", "name": "ケアプランナー きのみ", "corp": "（同）樹ノ実", "bango": "1170405607", "zone": "A 南大塚・南台", "dist": "南大塚", "addr": "川越市南大塚2-19-3 昌栄ビル107", "navAddr": "埼玉県川越市南大塚2-19-3", "tel": "049-256-9518", "badge": "", "memo": "", "lat": 35.8885, "lng": 139.4585, "km": 0.5}, {"id": "k53", "type": "居宅", "prio": "", "name": "ケアグレース川越 居宅介護支援事業所", "corp": "Quesera Grace（株）", "bango": "1170405888", "zone": "A 南大塚・南台", "dist": "大袋新田", "addr": "川越市大袋新田848-21 U&I南大塚118", "navAddr": "埼玉県川越市大袋新田848-21", "tel": "080-8540-2367", "badge": "", "memo": "", "lat": 35.883, "lng": 139.456, "km": 0.7}, {"id": "k56", "type": "居宅", "prio": "", "name": "居宅介護支援事業所ひまわり", "corp": "（株）シーネクスト", "bango": "1170406035", "zone": "A 南大塚・南台", "dist": "南台", "addr": "川越市南台2-4-24 田中連ビル203", "navAddr": "埼玉県川越市南台2-4-24", "tel": "049-257-5744", "badge": "", "memo": "", "lat": 35.888, "lng": 139.455, "km": 0.7}, {"id": "k78", "type": "居宅", "prio": "", "name": "居宅介護支援事業所みやび", "corp": "（同）エクレイト", "bango": "1170405524", "zone": "A 南大塚・南台", "dist": "南台", "addr": "川越市南台2-6-14 第二原ビル102", "navAddr": "埼玉県川越市南台2-6-14", "tel": "049-293-6316", "badge": "", "memo": "", "lat": 35.888, "lng": 139.455, "km": 0.7}, {"id": "h91", "type": "病院", "prio": "S", "name": "武蔵野総合病院", "corp": "ユーカリ会", "bango": "", "zone": "A 南大塚・南台", "dist": "大袋新田", "addr": "川越市大袋新田977-9", "navAddr": "埼玉県川越市大袋新田977-9", "tel": "049-244-6340", "badge": "急性期+地域包括ケア病棟", "memo": "市南部。急性期後の高齢者退院が多い", "lat": 35.883, "lng": 139.456, "km": 0.7}, {"id": "h105", "type": "包括", "prio": "A", "name": "地域包括支援センター だいとう", "corp": "真正会", "bango": "", "zone": "A 南大塚・南台", "dist": "南台", "addr": "川越市南台2-11-4 南台ハイツ1F", "navAddr": "埼玉県川越市南台2-11-4", "tel": "049-249-7766", "badge": "大東支会", "memo": "市南部", "lat": 35.888, "lng": 139.455, "km": 0.7}, {"id": "k72", "type": "居宅", "prio": "", "name": "ひかるケアマネジメント", "corp": "（同）ラフォルム", "bango": "1170405565", "zone": "A 南大塚・南台", "dist": "藤間", "addr": "川越市藤間161-5", "navAddr": "埼玉県川越市藤間161-5", "tel": "049-265-4247", "badge": "", "memo": "", "lat": 35.879, "lng": 139.4585, "km": 0.9}, {"id": "k22", "type": "居宅", "prio": "", "name": "居宅介護支援事業所みずほ", "corp": "（医）瑞穂会", "bango": "1170400038", "zone": "B 川越駅西・北", "dist": "中台元町", "addr": "川越市中台元町1-16-42", "navAddr": "埼玉県川越市中台元町1-16-42", "tel": "049-241-3129", "badge": "", "memo": "", "lat": 35.891, "lng": 139.481, "km": 1.7}, {"id": "k36", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 瑞穂の里", "corp": "（医）瑞穂会", "bango": "1170405029", "zone": "B 川越駅西・北", "dist": "中台元町", "addr": "川越市中台元町1-16-11", "navAddr": "埼玉県川越市中台元町1-16-11", "tel": "049-293-3607", "badge": "", "memo": "", "lat": 35.891, "lng": 139.481, "km": 1.7}, {"id": "h90", "type": "病院", "prio": "S", "name": "川越リハビリテーション病院", "corp": "瑞穂会", "bango": "", "zone": "B 川越駅西・北", "dist": "中台元町", "addr": "川越市中台元町1-9-12", "navAddr": "埼玉県川越市中台元町1-9-12", "tel": "049-245-3555", "badge": "回復期リハ(骨折・脳卒中後)", "memo": "みなみ包括と同一法人。在宅復帰高齢者の本命ルート", "lat": 35.891, "lng": 139.481, "km": 1.7}, {"id": "h101", "type": "病院", "prio": "B", "name": "城南中央病院", "corp": "瑞穂会", "bango": "", "zone": "B 川越駅西・北", "dist": "中台元町", "addr": "川越市中台元町1-16-11", "navAddr": "埼玉県川越市中台元町1-16-11", "tel": "049-245-3551", "badge": "病床あり(地域密着)", "memo": "川越リハと同系列", "lat": 35.891, "lng": 139.481, "km": 1.7}, {"id": "h103", "type": "包括", "prio": "S", "name": "地域包括支援センター みなみ", "corp": "瑞穂会", "bango": "", "zone": "B 川越駅西・北", "dist": "中台南", "addr": "川越市中台南1-19-4", "navAddr": "埼玉県川越市中台南1-19-4", "tel": "049-241-3676", "badge": "新宿・今福・大塚・南大塚・むさし野・中台 ほか", "memo": "施設所在地の自圏域=最重要。川越リハ・城南中央と同一法人", "lat": 35.895, "lng": 139.478, "km": 1.7}, {"id": "k21", "type": "居宅", "prio": "", "name": "居宅介護支援事業所リーディング", "corp": "MKコンシスト（株）", "bango": "1170405201", "zone": "G 西部・霞ケ関・的場・名細", "dist": "並木新町", "addr": "川越市並木新町11-14 レスポワール1階", "navAddr": "埼玉県川越市並木新町11-14", "tel": "049-293-3846", "badge": "", "memo": "", "lat": 35.885, "lng": 139.44, "km": 2.1}, {"id": "h110", "type": "包括", "prio": "B", "name": "地域包括支援センター ひがし", "corp": "", "bango": "", "zone": "G 西部・霞ケ関・的場・名細", "dist": "並木新町", "addr": "川越市並木新町2-5 桜ビル2F", "navAddr": "埼玉県川越市並木新町2-5", "tel": "049-235-7731", "badge": "市東部", "memo": "市東部", "lat": 35.885, "lng": 139.44, "km": 2.1}, {"id": "k8", "type": "居宅", "prio": "", "name": "新宿ケアセンターそよ風", "corp": "（株）SOYOKAZE", "bango": "1170403156", "zone": "B 川越駅西・北", "dist": "新宿町", "addr": "川越市新宿町6-33-2", "navAddr": "埼玉県川越市新宿町6-33-2", "tel": "049-249-8341", "badge": "", "memo": "", "lat": 35.905, "lng": 139.47, "km": 2.2}, {"id": "k32", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 こまち", "corp": "（株）こまち", "bango": "1170402836", "zone": "B 川越駅西・北", "dist": "新宿町", "addr": "川越市新宿町6-22-23", "navAddr": "埼玉県川越市新宿町6-22-23", "tel": "049-248-3388", "badge": "", "memo": "", "lat": 35.905, "lng": 139.47, "km": 2.2}, {"id": "k87", "type": "居宅", "prio": "", "name": "居宅介護支援事業所スタートライン", "corp": "（株）スタートライン", "bango": "1170404931", "zone": "B 川越駅西・北", "dist": "新宿町", "addr": "川越市新宿町6-23-18", "navAddr": "埼玉県川越市新宿町6-23-18", "tel": "049-238-3955", "badge": "", "memo": "", "lat": 35.905, "lng": 139.47, "km": 2.2}, {"id": "k52", "type": "居宅", "prio": "", "name": "SOMPOケア 川越 居宅介護支援", "corp": "SOMPOケア（株）", "bango": "1170404865", "zone": "B 川越駅西・北", "dist": "脇田新町", "addr": "川越市脇田新町16-9 神山ビル1階", "navAddr": "埼玉県川越市脇田新町16-9", "tel": "049-249-2901", "badge": "", "memo": "", "lat": 35.9063, "lng": 139.4725, "km": 2.4}, {"id": "k50", "type": "居宅", "prio": "", "name": "居宅介護支援事業所八瀬の里", "corp": "（社福）芳清会", "bango": "1170401911", "zone": "G 西部・霞ケ関・的場・名細", "dist": "増形", "addr": "川越市増形164", "navAddr": "埼玉県川越市増形164", "tel": "049-247-7319", "badge": "", "memo": "", "lat": 35.9, "lng": 139.44, "km": 2.6}, {"id": "k49", "type": "居宅", "prio": "", "name": "まごころ介護サービス", "corp": "（医）瑞友会", "bango": "1170402315", "zone": "F 高階・砂新田", "dist": "砂", "addr": "川越市砂706-2 パークハイツサイキC101", "navAddr": "埼玉県川越市砂706-2", "tel": "049-243-3777", "badge": "", "memo": "", "lat": 35.875, "lng": 139.49, "km": 2.7}, {"id": "k74", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 ケアマネジメントなごみ 川越", "corp": "（株）ナカノ機設", "bango": "1170405052", "zone": "B 川越駅西・北", "dist": "藤木町", "addr": "川越市藤木町1-6", "navAddr": "埼玉県川越市藤木町1-6", "tel": "049-235-3555", "badge": "", "memo": "", "lat": 35.905, "lng": 139.482, "km": 2.7}, {"id": "k81", "type": "居宅", "prio": "", "name": "よろずや介護サービス", "corp": "（株）よろずや", "bango": "1170405615", "zone": "F 高階・砂新田", "dist": "砂", "addr": "川越市砂922-18-101", "navAddr": "埼玉県川越市砂922-18-101", "tel": "049-257-4626", "badge": "", "memo": "", "lat": 35.875, "lng": 139.49, "km": 2.7}, {"id": "k3", "type": "居宅", "prio": "", "name": "ケアプラン紬", "corp": "カイアス介護（同）", "bango": "1170404808", "zone": "F 高階・砂新田", "dist": "砂新田", "addr": "川越市砂新田3-2-16-302", "navAddr": "埼玉県川越市砂新田3-2-16-302", "tel": "049-293-5482", "badge": "", "memo": "", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "k13", "type": "居宅", "prio": "", "name": "東京海上日動みずたま介護ST川越ケアプランセンター", "corp": "東京海上日動ベターライフサービス（株）", "bango": "1170402893", "zone": "B 川越駅西・北", "dist": "脇田本町", "addr": "川越市脇田本町26-4 LEREVE川越5階", "navAddr": "埼玉県川越市脇田本町26-4", "tel": "049-210-3310", "badge": "", "memo": "", "lat": 35.908, "lng": 139.478, "km": 2.8}, {"id": "k31", "type": "居宅", "prio": "", "name": "居宅介護支援事業所リベルテ", "corp": "e-cube care（株）", "bango": "1170402927", "zone": "F 高階・砂新田", "dist": "むさし野", "addr": "川越市むさし野4-2 BLオフィスe", "navAddr": "埼玉県川越市むさし野4-2", "tel": "049-249-7801", "badge": "", "memo": "", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "k38", "type": "居宅", "prio": "", "name": "生協ケアセンターたかしな", "corp": "医療生協さいたま", "bango": "1170400947", "zone": "F 高階・砂新田", "dist": "砂新田", "addr": "川越市砂新田4-1-4 ブランドールビル2階", "navAddr": "埼玉県川越市砂新田4-1-4", "tel": "049-291-6001", "badge": "", "memo": "", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "k51", "type": "居宅", "prio": "", "name": "コープみらい川越介護センター", "corp": "生活協同組合コープみらい", "bango": "1170403214", "zone": "F 高階・砂新田", "dist": "砂新田", "addr": "川越市砂新田383-2 コープ高階店2階", "navAddr": "埼玉県川越市砂新田383-2", "tel": "049-249-5585", "badge": "", "memo": "", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "k68", "type": "居宅", "prio": "", "name": "ケアプランニング さわやか", "corp": "（同）さわやか", "bango": "1170403891", "zone": "F 高階・砂新田", "dist": "砂新田", "addr": "川越市砂新田2546-3 エスパース・リュミエール川越砂新田Ⅰ番館301", "navAddr": "埼玉県川越市砂新田2546-3", "tel": "049-265-7361", "badge": "", "memo": "", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "h93", "type": "病院", "prio": "A", "name": "赤心堂病院", "corp": "赤心堂", "bango": "", "zone": "B 川越駅西・北", "dist": "脇田本町", "addr": "川越市脇田本町25-19", "navAddr": "埼玉県川越市脇田本町25-19", "tel": "049-242-1181", "badge": "急性期一般", "memo": "中心市街地", "lat": 35.908, "lng": 139.478, "km": 2.8}, {"id": "h106", "type": "包括", "prio": "A", "name": "地域包括支援センター たかしな", "corp": "", "bango": "", "zone": "F 高階・砂新田", "dist": "砂新田", "addr": "川越市砂新田4-1-4", "navAddr": "埼玉県川越市砂新田4-1-4", "tel": "049-291-6003", "badge": "高階地区", "memo": "南東部", "lat": 35.878, "lng": 139.492, "km": 2.8}, {"id": "k26", "type": "居宅", "prio": "", "name": "上野田町居宅介護支援センター", "corp": "（株）アスタス", "bango": "1170405326", "zone": "D 上野田・小ケ谷", "dist": "小ケ谷", "addr": "川越市小ケ谷159-6", "navAddr": "埼玉県川越市小ケ谷159-6", "tel": "049-293-7546", "badge": "", "memo": "", "lat": 35.912, "lng": 139.466, "km": 2.9}, {"id": "k34", "type": "居宅", "prio": "", "name": "居宅介護支援事業所あっぷる", "corp": "（医）健友会", "bango": "1170402018", "zone": "D 上野田・小ケ谷", "dist": "小ケ谷", "addr": "川越市小ケ谷157-8", "navAddr": "埼玉県川越市小ケ谷157-8", "tel": "049-293-1223", "badge": "", "memo": "", "lat": 35.912, "lng": 139.466, "km": 2.9}, {"id": "k42", "type": "居宅", "prio": "", "name": "居宅介護支援事業所アスエイド", "corp": "（株）アスエイド", "bango": "1170405789", "zone": "B 川越駅西・北", "dist": "旭町", "addr": "川越市旭町1-8-4 ベルテ川越102", "navAddr": "埼玉県川越市旭町1-8-4", "tel": "049-238-6001", "badge": "", "memo": "", "lat": 35.912, "lng": 139.472, "km": 3.0}, {"id": "k66", "type": "居宅", "prio": "", "name": "ニチイケアセンター川越", "corp": "（株）ニチイ学館", "bango": "1170400012", "zone": "B 川越駅西・北", "dist": "脇田町", "addr": "川越市脇田町33-12 アーバンビルCore脇田1階", "navAddr": "埼玉県川越市脇田町33-12", "tel": "049-229-4801", "badge": "", "memo": "", "lat": 35.909, "lng": 139.48, "km": 3.0}, {"id": "k69", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 リベルテ旭町", "corp": "e-cube care（株）", "bango": "1170405516", "zone": "B 川越駅西・北", "dist": "旭町", "addr": "川越市旭町3-2-15 e-cube bldg1階", "navAddr": "埼玉県川越市旭町3-2-15", "tel": "049-293-1188", "badge": "", "memo": "", "lat": 35.912, "lng": 139.472, "km": 3.0}, {"id": "k71", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 はなみずき", "corp": "（有）Song・of・Heart", "bango": "1170403198", "zone": "B 川越駅西・北", "dist": "旭町", "addr": "川越市旭町2-16-37", "navAddr": "埼玉県川越市旭町2-16-37", "tel": "049-293-3113", "badge": "", "memo": "", "lat": 35.912, "lng": 139.472, "km": 3.0}, {"id": "k20", "type": "居宅", "prio": "", "name": "さくら居宅介護支援事業所", "corp": "（有）ありがとう", "bango": "1170400889", "zone": "G 西部・霞ケ関・的場・名細", "dist": "平塚", "addr": "川越市平塚22-2", "navAddr": "埼玉県川越市平塚22-2", "tel": "049-298-5017", "badge": "", "memo": "", "lat": 35.865, "lng": 139.44, "km": 3.1}, {"id": "k44", "type": "居宅", "prio": "", "name": "やさしい手川越居宅介護支援事業所", "corp": "（株）やさしい手", "bango": "1170404956", "zone": "B 川越駅西・北", "dist": "菅原町", "addr": "川越市菅原町23-11 菅原町ビル2階", "navAddr": "埼玉県川越市菅原町23-11", "tel": "050-1752-0672", "badge": "◆自社", "memo": "", "lat": 35.9095, "lng": 139.481, "km": 3.1}, {"id": "k58", "type": "居宅", "prio": "", "name": "はあと居宅介護支援事業所", "corp": "（同）はあと", "bango": "1170405003", "zone": "B 川越駅西・北", "dist": "清水町", "addr": "川越市清水町10-2 レジデンス清水103", "navAddr": "埼玉県川越市清水町10-2", "tel": "049-290-2117", "badge": "", "memo": "", "lat": 35.913, "lng": 139.47, "km": 3.1}, {"id": "k86", "type": "居宅", "prio": "", "name": "NPOあい介護センター", "corp": "NPO法人 あい", "bango": "1170401416", "zone": "D 上野田・小ケ谷", "dist": "上野田町", "addr": "川越市上野田町49-13", "navAddr": "埼玉県川越市上野田町49-13", "tel": "049-293-5116", "badge": "", "memo": "", "lat": 35.913, "lng": 139.469, "km": 3.1}, {"id": "k11", "type": "居宅", "prio": "", "name": "小室介護相談センター", "corp": "（同）十人十色", "bango": "1170405631", "zone": "E 東部・古谷・南古谷", "dist": "小室", "addr": "川越市小室606-2", "navAddr": "埼玉県川越市小室606-2", "tel": "080-3170-1480", "badge": "", "memo": "", "lat": 35.898, "lng": 139.495, "km": 3.2}, {"id": "k12", "type": "居宅", "prio": "", "name": "居宅介護支援事業所ぽぷらの樹", "corp": "（社福）誠豊会", "bango": "1170400210", "zone": "B 川越駅西・北", "dist": "牛子", "addr": "川越市牛子708-1", "navAddr": "埼玉県川越市牛子708-1", "tel": "049-248-8352", "badge": "", "memo": "", "lat": 35.905, "lng": 139.49, "km": 3.2}, {"id": "k15", "type": "居宅", "prio": "", "name": "テパエ川越", "corp": "（株）nino-nino", "bango": "1170405466", "zone": "E 東部・古谷・南古谷", "dist": "小室", "addr": "川越市小室500-9 Sマンション西川越102", "navAddr": "埼玉県川越市小室500-9", "tel": "049-293-9305", "badge": "", "memo": "", "lat": 35.898, "lng": 139.495, "km": 3.2}, {"id": "k23", "type": "居宅", "prio": "", "name": "居宅介護支援事業所ルピナス", "corp": "（医）藤田会", "bango": "1170400616", "zone": "B 川越駅西・北", "dist": "今福", "addr": "川越市今福265-2", "navAddr": "埼玉県川越市今福265-2", "tel": "049-247-4520", "badge": "", "memo": "", "lat": 35.904, "lng": 139.49, "km": 3.2}, {"id": "k24", "type": "居宅", "prio": "", "name": "あずみ苑小室", "corp": "（株）アズ・ライフケア", "bango": "1170401937", "zone": "E 東部・古谷・南古谷", "dist": "小室", "addr": "川越市小室441", "navAddr": "埼玉県川越市小室441", "tel": "049-291-4165", "badge": "", "memo": "", "lat": 35.898, "lng": 139.495, "km": 3.2}, {"id": "k33", "type": "居宅", "prio": "", "name": "クオーレ支援事業所", "corp": "クオーレ（同）", "bango": "1170404584", "zone": "B 川越駅西・北", "dist": "今福", "addr": "川越市今福1024-180", "navAddr": "埼玉県川越市今福1024-180", "tel": "049-243-6229", "badge": "", "memo": "", "lat": 35.904, "lng": 139.49, "km": 3.2}, {"id": "k76", "type": "居宅", "prio": "", "name": "わくわく介護相談室", "corp": "（同）たぺたむ", "bango": "1170405474", "zone": "B 川越駅西・北", "dist": "牛子", "addr": "川越市牛子239-7", "navAddr": "埼玉県川越市牛子239-7", "tel": "049-293-2831", "badge": "", "memo": "", "lat": 35.905, "lng": 139.49, "km": 3.2}, {"id": "h99", "type": "病院", "prio": "B", "name": "西武川越病院", "corp": "西武川越病院", "bango": "", "zone": "B 川越駅西・北", "dist": "今福", "addr": "川越市今福265-2", "navAddr": "埼玉県川越市今福265-2", "tel": "049-244-7511", "badge": "療養型(長期・医療必要度高)", "memo": "市南部。将来の逆紹介・連携先", "lat": 35.904, "lng": 139.49, "km": 3.2}, {"id": "k64", "type": "居宅", "prio": "", "name": "グレース居宅介護支援事業所 川越", "corp": "（一社）在宅医療協会", "bango": "1170405656", "zone": "B 川越駅西・北", "dist": "東田町", "addr": "川越市東田町16-2", "navAddr": "埼玉県川越市東田町16-2", "tel": "049-265-8591", "badge": "", "memo": "", "lat": 35.913, "lng": 139.4775, "km": 3.3}, {"id": "k30", "type": "居宅", "prio": "", "name": "ちゃお", "corp": "マナラウンジ（同）", "bango": "1170405250", "zone": "B 川越駅西・北", "dist": "今成", "addr": "川越市今成1-5-16 パールハイツ1階", "navAddr": "埼玉県川越市今成1-5-16", "tel": "080-4951-7541", "badge": "", "memo": "", "lat": 35.9181, "lng": 139.4663, "km": 3.6}, {"id": "k35", "type": "居宅", "prio": "", "name": "本川越病院(居宅)", "corp": "（医）刀圭会 本川越病院", "bango": "1110401554", "zone": "B 川越駅西・北", "dist": "六軒町", "addr": "川越市六軒町1-16-21 マンション富士104", "navAddr": "埼玉県川越市六軒町1-16-21", "tel": "049-226-1041", "badge": "★病院併設", "memo": "", "lat": 35.914, "lng": 139.483, "km": 3.6}, {"id": "k54", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 みのりサポート", "corp": "（同）みのり", "bango": "1170403636", "zone": "B 川越駅西・北", "dist": "岸町", "addr": "川越市岸町1-6-21", "navAddr": "埼玉県川越市岸町1-6-21", "tel": "049-223-4128", "badge": "", "memo": "", "lat": 35.918, "lng": 139.47, "km": 3.6}, {"id": "k55", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 元気アップ", "corp": "（株）Alife", "bango": "1170404477", "zone": "B 川越駅西・北", "dist": "今成", "addr": "川越市今成4-10-15 2階", "navAddr": "埼玉県川越市今成4-10-15", "tel": "049-293-3081", "badge": "", "memo": "", "lat": 35.9181, "lng": 139.4663, "km": 3.6}, {"id": "h107", "type": "包括", "prio": "B", "name": "地域包括支援センター 中央ひがし", "corp": "", "bango": "", "zone": "C 中央・蔵の町", "dist": "仙波町", "addr": "川越市仙波町3-16-13 ウェルズ川越21 B02", "navAddr": "埼玉県川越市仙波町3-16-13", "tel": "049-227-7878", "badge": "第5・6・7・8支会", "memo": "中心市街地", "lat": 35.913, "lng": 139.488, "km": 3.8}, {"id": "k28", "type": "居宅", "prio": "", "name": "居宅介護支援事業所蔵の町・川越", "corp": "（社福）相愛福祉会", "bango": "1170401689", "zone": "C 中央・蔵の町", "dist": "末広町", "addr": "川越市末広町1-2-1", "navAddr": "埼玉県川越市末広町1-2-1", "tel": "049-227-0033", "badge": "", "memo": "", "lat": 35.918, "lng": 139.483, "km": 4.0}, {"id": "k61", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 えがお", "corp": "（株）えがお", "bango": "1170403628", "zone": "C 中央・蔵の町", "dist": "新富町", "addr": "川越市新富町1-12-3 ベルメゾン川越サザンスケープ702", "navAddr": "埼玉県川越市新富町1-12-3", "tel": "049-272-7423", "badge": "", "memo": "", "lat": 35.918, "lng": 139.482, "km": 4.0}, {"id": "h94", "type": "病院", "prio": "A", "name": "本川越病院", "corp": "本川越病院", "bango": "", "zone": "C 中央・蔵の町", "dist": "中原町", "addr": "川越市中原町1-12-1", "navAddr": "埼玉県川越市中原町1-12-1", "tel": "049-222-0533", "badge": "一般(認知症入院実績あり)", "memo": "中心市街地", "lat": 35.918, "lng": 139.483, "km": 4.0}, {"id": "h108", "type": "包括", "prio": "B", "name": "地域包括支援センター 中央にし", "corp": "真正会", "bango": "", "zone": "C 中央・蔵の町", "dist": "中原町", "addr": "川越市中原町2-1-9 川越市子育て安心施設4F", "navAddr": "埼玉県川越市中原町2-1-9", "tel": "049-229-5332", "badge": "中心市街地西", "memo": "中心市街地", "lat": 35.918, "lng": 139.483, "km": 4.0}, {"id": "k2", "type": "居宅", "prio": "", "name": "三井病院附属居宅介護支援事業所", "corp": "（医）豊仁会", "bango": "1170404147", "zone": "C 中央・蔵の町", "dist": "連雀町", "addr": "川越市連雀町19-3", "navAddr": "埼玉県川越市連雀町19-3", "tel": "049-298-5270", "badge": "★病院併設", "memo": "", "lat": 35.92, "lng": 139.483, "km": 4.2}, {"id": "h95", "type": "病院", "prio": "A", "name": "三井病院", "corp": "豊仁会", "bango": "", "zone": "C 中央・蔵の町", "dist": "連雀町", "addr": "川越市連雀町19-3", "navAddr": "埼玉県川越市連雀町19-3", "tel": "049-222-5321", "badge": "一般", "memo": "中心市街地", "lat": 35.92, "lng": 139.483, "km": 4.2}, {"id": "k25", "type": "居宅", "prio": "", "name": "介護支援 祉", "corp": "（株）すどう", "bango": "1170405797", "zone": "C 中央・蔵の町", "dist": "諏訪町", "addr": "川越市諏訪町11-25", "navAddr": "埼玉県川越市諏訪町11-25", "tel": "080-4743-9930", "badge": "", "memo": "", "lat": 35.923, "lng": 139.478, "km": 4.3}, {"id": "k57", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 花いちご", "corp": "（同）うだ川", "bango": "1170403248", "zone": "C 中央・蔵の町", "dist": "諏訪町", "addr": "川越市諏訪町10-56 レジデンスアゼリア101", "navAddr": "埼玉県川越市諏訪町10-56", "tel": "049-249-2288", "badge": "", "memo": "", "lat": 35.923, "lng": 139.478, "km": 4.3}, {"id": "k17", "type": "居宅", "prio": "", "name": "居宅介護支援事業所リライフ川越大手町", "corp": "（株）リライフ", "bango": "1170405680", "zone": "C 中央・蔵の町", "dist": "大手町", "addr": "川越市大手町4-5 メゾン・ド・大手町1階", "navAddr": "埼玉県川越市大手町4-5", "tel": "049-227-9511", "badge": "", "memo": "", "lat": 35.923, "lng": 139.483, "km": 4.5}, {"id": "k7", "type": "居宅", "prio": "", "name": "居宅介護支援事業所真寿園", "corp": "（社福）真正会", "bango": "1170400079", "zone": "G 西部・霞ケ関・的場・名細", "dist": "安比奈新田", "addr": "川越市安比奈新田292-1", "navAddr": "埼玉県川越市安比奈新田292-1", "tel": "049-234-4140", "badge": "", "memo": "", "lat": 35.9, "lng": 139.415, "km": 4.6}, {"id": "k9", "type": "居宅", "prio": "", "name": "居宅 福笑居", "corp": "（株）Halelea", "bango": "1170405870", "zone": "G 西部・霞ケ関・的場・名細", "dist": "霞ケ関東", "addr": "川越市霞ケ関東1-18-33 マーガレットシティ103", "navAddr": "埼玉県川越市霞ケ関東1-18-33", "tel": "049-290-2338", "badge": "", "memo": "", "lat": 35.924, "lng": 139.444, "km": 4.6}, {"id": "k62", "type": "居宅", "prio": "", "name": "ケアプランあかり霞ケ関", "corp": "（株）顧愛", "bango": "1170404691", "zone": "G 西部・霞ケ関・的場・名細", "dist": "霞ケ関東", "addr": "川越市霞ケ関東1-7-14 レインボーマンション101", "navAddr": "埼玉県川越市霞ケ関東1-7-14", "tel": "049-265-6521", "badge": "", "memo": "", "lat": 35.924, "lng": 139.444, "km": 4.6}, {"id": "k83", "type": "居宅", "prio": "", "name": "居宅介護支援事業所しんしあ", "corp": "（医）真正会", "bango": "1110402750", "zone": "G 西部・霞ケ関・的場・名細", "dist": "安比奈新田", "addr": "川越市安比奈新田259-2", "navAddr": "埼玉県川越市安比奈新田259-2", "tel": "049-239-3560", "badge": "", "memo": "", "lat": 35.9, "lng": 139.415, "km": 4.6}, {"id": "h89", "type": "病院", "prio": "S", "name": "霞ヶ関南病院", "corp": "真正会(かすみグループ)", "bango": "", "zone": "G 西部・霞ケ関・的場・名細", "dist": "的場新田", "addr": "川越市的場新田283-1", "navAddr": "埼玉県川越市的場新田283-1", "tel": "049-232-1313", "badge": "回復期リハ+地域包括ケア+認知症+看取り", "memo": "南西部・南大塚から近い。在宅復帰支援に積極的で看多機と相性最高", "lat": 35.915, "lng": 139.425, "km": 4.7}, {"id": "k65", "type": "居宅", "prio": "", "name": "ケアプランセンターLinks", "corp": "NPO法人 山正", "bango": "1170404998", "zone": "C 中央・蔵の町", "dist": "元町", "addr": "川越市元町2-3-11", "navAddr": "埼玉県川越市元町2-3-11", "tel": "049-236-3613", "badge": "", "memo": "", "lat": 35.925, "lng": 139.485, "km": 4.8}, {"id": "k4", "type": "居宅", "prio": "", "name": "居宅介護支援事業みなみかぜ", "corp": "（社福）健友会", "bango": "1170400095", "zone": "D 上野田・小ケ谷", "dist": "吉田", "addr": "川越市吉田204-2", "navAddr": "埼玉県川越市吉田204-2", "tel": "049-234-6131", "badge": "", "memo": "", "lat": 35.93, "lng": 139.47, "km": 4.9}, {"id": "k37", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 るりいろ", "corp": "（株）いちしんウエルフェア", "bango": "1170404055", "zone": "C 中央・蔵の町", "dist": "志多町", "addr": "川越市志多町1-18", "navAddr": "埼玉県川越市志多町1-18", "tel": "049-298-6292", "badge": "", "memo": "", "lat": 35.927, "lng": 139.484, "km": 4.9}, {"id": "k41", "type": "居宅", "prio": "", "name": "優 居宅介護支援センター", "corp": "（株）優", "bango": "1170404154", "zone": "C 中央・蔵の町", "dist": "石原町", "addr": "川越市石原町1-24-15", "navAddr": "埼玉県川越市石原町1-24-15", "tel": "049-227-9634", "badge": "", "memo": "", "lat": 35.928, "lng": 139.478, "km": 4.9}, {"id": "k63", "type": "居宅", "prio": "", "name": "ケアプランセンターオリーブ", "corp": "（同）白猫舎", "bango": "1170405409", "zone": "C 中央・蔵の町", "dist": "石原町", "addr": "川越市石原町1-42-21 ゼピュロス川越102", "navAddr": "埼玉県川越市石原町1-42-21", "tel": "049-299-4584", "badge": "", "memo": "", "lat": 35.928, "lng": 139.478, "km": 4.9}, {"id": "h109", "type": "包括", "prio": "B", "name": "地域包括支援センター にし", "corp": "", "bango": "", "zone": "D 上野田・小ケ谷", "dist": "吉田", "addr": "川越市吉田204-2 (特養みなみかぜ内)", "navAddr": "埼玉県川越市吉田204-2", "tel": "049-239-0003", "badge": "市西部 ※分室:霞ケ関東1-8-11", "memo": "市西部", "lat": 35.93, "lng": 139.47, "km": 4.9}, {"id": "h111", "type": "包括", "prio": "B", "name": "地域包括支援センター きた", "corp": "", "bango": "", "zone": "C 中央・蔵の町", "dist": "石原町", "addr": "川越市石原町1-27-7", "navAddr": "埼玉県川越市石原町1-27-7", "tel": "049-299-6760", "badge": "市北部", "memo": "市北部", "lat": 35.928, "lng": 139.478, "km": 4.9}, {"id": "k19", "type": "居宅", "prio": "", "name": "居宅介護支援事業所小仙波", "corp": "（社福）真正会", "bango": "1170401473", "zone": "E 東部・古谷・南古谷", "dist": "小仙波", "addr": "川越市小仙波947-1", "navAddr": "埼玉県川越市小仙波947-1", "tel": "049-227-5151", "badge": "", "memo": "", "lat": 35.9166, "lng": 139.503, "km": 5.0}, {"id": "k80", "type": "居宅", "prio": "", "name": "小江戸の庭居宅介護支援センター", "corp": "（社福）潤青会", "bango": "1170402596", "zone": "E 東部・古谷・南古谷", "dist": "小仙波", "addr": "川越市小仙波823-1", "navAddr": "埼玉県川越市小仙波823-1", "tel": "049-227-5669", "badge": "", "memo": "", "lat": 35.9166, "lng": 139.503, "km": 5.0}, {"id": "k6", "type": "居宅", "prio": "", "name": "介護の森", "corp": "タムラ医療機器販売（株）", "bango": "1170400467", "zone": "G 西部・霞ケ関・的場・名細", "dist": "霞ケ関北", "addr": "川越市霞ケ関北2-2-14", "navAddr": "埼玉県川越市霞ケ関北2-2-14", "tel": "049-233-0535", "badge": "", "memo": "", "lat": 35.928, "lng": 139.44, "km": 5.1}, {"id": "k84", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 まほろば", "corp": "（医社）広彩会", "bango": "1170404097", "zone": "E 東部・古谷・南古谷", "dist": "小仙波町", "addr": "川越市小仙波町2-11-1", "navAddr": "埼玉県川越市小仙波町2-11-1", "tel": "049-227-6091", "badge": "", "memo": "", "lat": 35.918, "lng": 139.505, "km": 5.2}, {"id": "k67", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 すずらん川越", "corp": "（株）ウィズ", "bango": "1170405599", "zone": "C 中央・蔵の町", "dist": "神明町", "addr": "川越市神明町29-2", "navAddr": "埼玉県川越市神明町29-2", "tel": "049-299-7256", "badge": "", "memo": "", "lat": 35.93, "lng": 139.487, "km": 5.4}, {"id": "k79", "type": "居宅", "prio": "", "name": "居宅介護支援センター サクラ", "corp": "シニアライフサポート（株）", "bango": "1170404915", "zone": "G 西部・霞ケ関・的場・名細", "dist": "かし野台", "addr": "川越市かし野台2-19-1", "navAddr": "埼玉県川越市かし野台2-19-1", "tel": "049-293-2605", "badge": "", "memo": "", "lat": 35.925, "lng": 139.425, "km": 5.5}, {"id": "h104", "type": "包括", "prio": "A", "name": "地域包括支援センター かすみ", "corp": "真正会", "bango": "", "zone": "G 西部・霞ケ関・的場・名細", "dist": "かすみ野", "addr": "川越市かすみ野2-1-14", "navAddr": "埼玉県川越市かすみ野2-1-14", "tel": "049-234-8181", "badge": "霞ヶ関支会・川鶴支会", "memo": "南西部。霞ヶ関南病院と同系列", "lat": 35.93, "lng": 139.43, "km": 5.7}, {"id": "k10", "type": "居宅", "prio": "", "name": "ケアプランセンター class", "corp": "（株）class", "bango": "1170405995", "zone": "E 東部・古谷・南古谷", "dist": "木野目", "addr": "川越市大字木野目372-5", "navAddr": "埼玉県川越市大字木野目372-5", "tel": "049-236-9164", "badge": "", "memo": "", "lat": 35.885, "lng": 139.53, "km": 6.1}, {"id": "k14", "type": "居宅", "prio": "", "name": "居宅介護支援事業所こころ", "corp": "（有）託老所", "bango": "1170401556", "zone": "G 西部・霞ケ関・的場・名細", "dist": "的場北", "addr": "川越市的場北2-4-1", "navAddr": "埼玉県川越市的場北2-4-1", "tel": "049-234-2201", "badge": "", "memo": "", "lat": 35.925, "lng": 139.415, "km": 6.1}, {"id": "k59", "type": "居宅", "prio": "", "name": "ベストライフ川越居宅介護支援事業所", "corp": "（株）ベストライフ埼玉", "bango": "1170405763", "zone": "G 西部・霞ケ関・的場・名細", "dist": "的場北", "addr": "川越市的場北1-11-1", "navAddr": "埼玉県川越市的場北1-11-1", "tel": "0120-515-472", "badge": "", "memo": "", "lat": 35.925, "lng": 139.415, "km": 6.1}, {"id": "k27", "type": "居宅", "prio": "", "name": "居宅介護支援事業所フクト21", "corp": "（社福）福都二十一", "bango": "1170400996", "zone": "E 東部・古谷・南古谷", "dist": "府川", "addr": "川越市府川243-2", "navAddr": "埼玉県川越市府川243-2", "tel": "049-227-5090", "badge": "", "memo": "", "lat": 35.94, "lng": 139.49, "km": 6.5}, {"id": "k18", "type": "居宅", "prio": "", "name": "あおぞらネット川越", "corp": "（株）あおぞらネット", "bango": "1172503003", "zone": "E 東部・古谷・南古谷", "dist": "石田本郷", "addr": "川越市石田本郷402", "navAddr": "埼玉県川越市石田本郷402", "tel": "049-227-8066", "badge": "", "memo": "", "lat": 35.91, "lng": 139.53, "km": 6.6}, {"id": "h96", "type": "病院", "prio": "A", "name": "康正会病院", "corp": "康正会", "bango": "", "zone": "E 東部・古谷・南古谷", "dist": "山田", "addr": "川越市山田320-1", "navAddr": "埼玉県川越市山田320-1", "tel": "049-223-5711", "badge": "一般", "memo": "市北部", "lat": 35.945, "lng": 139.475, "km": 6.6}, {"id": "k1", "type": "居宅", "prio": "", "name": "Rivers", "corp": "NPO法人 山正", "bango": "1170405847", "zone": "G 西部・霞ケ関・的場・名細", "dist": "的場", "addr": "川越市的場2405-3 霞ポリテ103", "navAddr": "埼玉県川越市的場2405-3", "tel": "049-298-8231", "badge": "", "memo": "", "lat": 35.93, "lng": 139.41, "km": 6.8}, {"id": "k70", "type": "居宅", "prio": "", "name": "クローバー居宅介護支援事業所", "corp": "（同）エブリデイスマイル", "bango": "1170405805", "zone": "G 西部・霞ケ関・的場・名細", "dist": "的場", "addr": "川越市的場2009-1 サイコロタウンハウスⅢ-B", "navAddr": "埼玉県川越市的場2009-1", "tel": "049-292-9531", "badge": "", "memo": "", "lat": 35.93, "lng": 139.41, "km": 6.8}, {"id": "k85", "type": "居宅", "prio": "", "name": "川越せせらぎ支援センター", "corp": "（株）すまいる・ランド", "bango": "1170403131", "zone": "E 東部・古谷・南古谷", "dist": "石田", "addr": "川越市石田243-1", "navAddr": "埼玉県川越市石田243-1", "tel": "049-298-7688", "badge": "", "memo": "", "lat": 35.905, "lng": 139.535, "km": 6.8}, {"id": "k0", "type": "居宅", "prio": "", "name": "あかね居宅介護支援事業所", "corp": "（有）あかね", "bango": "1170401176", "zone": "G 西部・霞ケ関・的場・名細", "dist": "川鶴", "addr": "川越市川鶴1-15-6", "navAddr": "埼玉県川越市川鶴1-15-6", "tel": "049-233-2845", "badge": "", "memo": "", "lat": 35.93, "lng": 139.405, "km": 7.1}, {"id": "k82", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 ハグ道", "corp": "（有）レインボーロボテック", "bango": "1170403404", "zone": "E 東部・古谷・南古谷", "dist": "小中居", "addr": "川越市小中居804-4", "navAddr": "埼玉県川越市小中居804-4", "tel": "049-235-2641", "badge": "", "memo": "", "lat": 35.92, "lng": 139.53, "km": 7.1}, {"id": "h97", "type": "病院", "prio": "A", "name": "帯津三敬病院", "corp": "帯津三敬病院", "bango": "", "zone": "E 東部・古谷・南古谷", "dist": "大中居", "addr": "川越市大中居545", "navAddr": "埼玉県川越市大中居545", "tel": "049-235-1981", "badge": "一般+緩和的ケア・看取り相談", "memo": "市東部", "lat": 35.92, "lng": 139.53, "km": 7.1}, {"id": "k16", "type": "居宅", "prio": "", "name": "ケアセンターさくら草", "corp": "（有）ゲミュートリッヒ", "bango": "1170401093", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡1707-8", "navAddr": "埼玉県川越市笠幡1707-8", "tel": "049-298-8813", "badge": "", "memo": "", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "k29", "type": "居宅", "prio": "", "name": "かしの木苑 ケアプランセンター", "corp": "NPO法人 さいたま福祉ネット四季の郷", "bango": "1170405540", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡3685-40", "navAddr": "埼玉県川越市笠幡3685-40", "tel": "049-239-6400", "badge": "", "memo": "", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "k43", "type": "居宅", "prio": "", "name": "ケアステーションぱれっと", "corp": "（株）彩", "bango": "1170402778", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡32-3", "navAddr": "埼玉県川越市笠幡32-3", "tel": "049-298-6980", "badge": "", "memo": "", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "k75", "type": "居宅", "prio": "", "name": "居宅介護支援事業所 カレント", "corp": "（有）カレント", "bango": "1170404667", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡4864-8", "navAddr": "埼玉県川越市笠幡4864-8", "tel": "049-236-3907", "badge": "", "memo": "", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "h98", "type": "病院", "prio": "A", "name": "池袋病院", "corp": "池袋病院", "bango": "", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡3724-6", "navAddr": "埼玉県川越市笠幡3724-6", "tel": "049-231-1552", "badge": "一般(整形・呼吸器/圧迫骨折後)", "memo": "南西部・南大塚から近い", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "h102", "type": "病院", "prio": "B", "name": "笠幡病院", "corp": "笠幡病院", "bango": "", "zone": "G 西部・霞ケ関・的場・名細", "dist": "笠幡", "addr": "川越市笠幡4955-1", "navAddr": "埼玉県川越市笠幡4955-1", "tel": "049-232-1231", "badge": "一般・療養(SWが入院相談対応)", "memo": "南西部・至近", "lat": 35.92, "lng": 139.395, "km": 7.2}, {"id": "k40", "type": "居宅", "prio": "", "name": "川越キングス・ガーデン", "corp": "（社福）キングス・ガーデン埼玉", "bango": "1170400061", "zone": "G 西部・霞ケ関・的場・名細", "dist": "天沼新田", "addr": "川越市大字天沼新田247-2", "navAddr": "埼玉県川越市大字天沼新田247-2", "tel": "049-231-5550", "badge": "", "memo": "", "lat": 35.93, "lng": 139.4, "km": 7.5}, {"id": "k73", "type": "居宅", "prio": "", "name": "西部診療所在宅介護支援センター", "corp": "（医）西部診療所", "bango": "1110403170", "zone": "G 西部・霞ケ関・的場・名細", "dist": "天沼新田", "addr": "川越市天沼新田307-1", "navAddr": "埼玉県川越市天沼新田307-1", "tel": "049-234-4000", "badge": "★診療所併設", "memo": "", "lat": 35.93, "lng": 139.4, "km": 7.5}, {"id": "k46", "type": "居宅", "prio": "", "name": "南古谷ケアセンターそよ風", "corp": "（株）SOYOKAZE", "bango": "1170400749", "zone": "E 東部・古谷・南古谷", "dist": "久下戸", "addr": "川越市久下戸1971-2", "navAddr": "埼玉県川越市久下戸1971-2", "tel": "049-230-4830", "badge": "", "memo": "", "lat": 35.9, "lng": 139.545, "km": 7.6}, {"id": "k47", "type": "居宅", "prio": "", "name": "はんの木 ケアマネ・ステーション", "corp": "（同）はんの木", "bango": "1170404964", "zone": "E 東部・古谷・南古谷", "dist": "久下戸", "addr": "川越市久下戸2163-1", "navAddr": "埼玉県川越市久下戸2163-1", "tel": "049-293-3402", "badge": "", "memo": "", "lat": 35.9, "lng": 139.545, "km": 7.6}, {"id": "k88", "type": "居宅", "prio": "", "name": "南古谷居宅介護支援事業所", "corp": "（医）聖心会", "bango": "1170401960", "zone": "E 東部・古谷・南古谷", "dist": "久下戸", "addr": "川越市久下戸110 南古谷病院内1階", "navAddr": "埼玉県川越市久下戸110", "tel": "049-235-7021", "badge": "★病院併設", "memo": "", "lat": 35.9, "lng": 139.545, "km": 7.6}, {"id": "h100", "type": "病院", "prio": "B", "name": "南古谷病院", "corp": "南古谷病院", "bango": "", "zone": "E 東部・古谷・南古谷", "dist": "久下戸", "addr": "川越市久下戸110", "navAddr": "埼玉県川越市久下戸110", "tel": "049-235-7777", "badge": "一般+療養", "memo": "市東部", "lat": 35.9, "lng": 139.545, "km": 7.6}, {"id": "k39", "type": "居宅", "prio": "", "name": "居宅介護支援事業所よしの", "corp": "（社福）真正会", "bango": "1170400830", "zone": "E 東部・古谷・南古谷", "dist": "鴨田", "addr": "川越市鴨田3355-1", "navAddr": "埼玉県川越市鴨田3355-1", "tel": "049-225-1166", "badge": "", "memo": "", "lat": 35.939, "lng": 139.524, "km": 8.1}, {"id": "h92", "type": "病院", "prio": "A", "name": "埼玉医科大学総合医療センター", "corp": "埼玉医科大学", "bango": "", "zone": "E 東部・古谷・南古谷", "dist": "鴨田", "addr": "川越市鴨田1981-1", "navAddr": "埼玉県川越市鴨田1981-1", "tel": "049-228-3400", "badge": "1063床・高度救命救急", "memo": "退院支援件数は最大だが患者は川越比企全域に分散=命中率は中", "lat": 35.939, "lng": 139.524, "km": 8.1}, {"id": "k45", "type": "居宅", "prio": "", "name": "ケアハイツ・川越居宅介護支援事業所", "corp": "（医）恵雄会", "bango": "1150403691", "zone": "E 東部・古谷・南古谷", "dist": "古谷本郷", "addr": "川越市古谷本郷1475-1", "navAddr": "埼玉県川越市古谷本郷1475-1", "tel": "049-236-0776", "badge": "", "memo": "", "lat": 35.9016, "lng": 139.552, "km": 8.2}, {"id": "k60", "type": "居宅", "prio": "", "name": "鯨井ナーシングホーム居宅介護支援事業所", "corp": "（医）恵雄会", "bango": "1170404071", "zone": "G 西部・霞ケ関・的場・名細", "dist": "鯨井新田", "addr": "川越市鯨井新田9-1", "navAddr": "埼玉県川越市鯨井新田9-1", "tel": "049-234-2900", "badge": "", "memo": "", "lat": 35.93, "lng": 139.385, "km": 8.5}];
+const BASE={lat:35.8860152,lng:139.4628546,name:"かえりえ南大塚"};
+const KEY="kawagoe_nav_v1";
+let store={}; try{store=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){store={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function rec(id){return store[id]||(store[id]={v:false,m:""})}
+
+let origin={lat:BASE.lat,lng:BASE.lng,label:BASE.name+"（拠点）"};
+let filter={type:"all",st:"all",prio:"all",q:""};
+
+function hav(a,b){const R=6371,dl=(b.lat-a.lat)*Math.PI/180,dg=(b.lng-a.lng)*Math.PI/180,
+ la1=a.lat*Math.PI/180,la2=b.lat*Math.PI/180;
+ const h=Math.sin(dl/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dg/2)**2;
+ return 2*R*Math.asin(Math.sqrt(h));}
+function withDist(){RAW.forEach(x=>x._d=hav(origin,{lat:x.lat,lng:x.lng}));}
+function typClass(t){return t==="病院"?"byo":t==="包括"?"hok":"k";}
+function typTag(t){return t==="病院"?"byo":t==="包括"?"hok":"";}
+
+function filtered(){
+ const q=filter.q.trim();
+ return RAW.filter(x=>{
+  if(filter.type!=="all"&&x.type!==filter.type)return false;
+  if(filter.st==="done"&&!rec(x.id).v)return false;
+  if(filter.st==="undone"&&rec(x.id).v)return false;
+  if(filter.prio!=="all"&&x.prio!==filter.prio)return false;
+  if(q&&!((x.name+ " "+x.addr+" "+x.zone+" "+(x.corp||"")).includes(q)))return false;
+  return true;
+ }).sort((a,b)=>a._d-b._d);
+}
+
+function render(){
+ withDist();
+ const list=filtered();
+ document.getElementById("count").textContent=`${list.length} 件を表示（近い順）`;
+ const el=document.getElementById("list"); el.innerHTML="";
+ if(!list.length){el.innerHTML='<div class="empty">条件に合う拠点がありません。フィルタを見直してください。</div>';}
+ list.forEach(x=>{
+  const r=rec(x.id); const done=r.v;
+  const c=document.createElement("div");
+  c.className="card "+typClass(x.type)+(done?" done":"");
+  const isSelf=x.badge&&x.badge.indexOf("自社")>=0;
+  const badgeHtml = x.type==="居宅"
+     ? (x.badge?`<span class="badge ${isSelf?'self':''}">${x.badge}</span>`:"")
+     : (x.badge?`<div class="func">${x.badge}</div>`:"");
+  const prioHtml = x.prio?`<span class="prio ${x.prio}">${x.prio}</span>`:"";
+  const smemo = x.memo?`<div class="smemo">${x.memo}</div>`:"";
+  const navUrl="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(x.navAddr);
+  const tel=(x.tel||"").replace(/[^0-9]/g,"");
+  c.innerHTML=`
+   <div class="chead">
+     <span class="tag ${typTag(x.type)}">${x.type}</span>${prioHtml}
+     <div class="name">${x.name}</div>
+     <div class="km">${x._d.toFixed(1)}km</div>
+   </div>
+   ${badgeHtml}
+   ${smemo}
+   <div class="addr"><span class="z">${x.zone.split(" ")[0]}</span><span>${x.addr}</span></div>
+   <div class="acts">
+     <a class="nav" href="${navUrl}" target="_blank" rel="noopener">📍 案内</a>
+     ${tel?`<a class="tel" href="tel:${tel}">📞 ${x.tel}</a>`:`<span class="tel" style="opacity:.4">TEL無</span>`}
+     <button class="done-btn ${done?'on':''}" data-id="${x.id}">${done?'✓ 訪問済':'訪問済にする'}</button>
+   </div>
+   <span class="memo-toggle" data-memo="${x.id}">📝 メモ ${r.m?'（記入あり）':''}</span>
+   <div class="memoline" id="m_${x.id}">
+     <textarea placeholder="反応・次アクションなど" data-note="${x.id}">${r.m||""}</textarea>
+   </div>`;
+  el.appendChild(c);
+ });
+ updateProgress();
+}
+
+function updateProgress(){
+ const total=RAW.length;
+ const done=RAW.filter(x=>rec(x.id).v).length;
+ document.getElementById("doneN").textContent=done;
+ document.getElementById("totalN").textContent=total;
+ const p=total?Math.round(done/total*100):0;
+ const ring=document.getElementById("ring"); ring.style.setProperty("--p",p);
+ document.getElementById("ringTxt").textContent=p+"%";
+ const by=t=>RAW.filter(x=>x.type===t&&rec(x.id).v).length+"/"+RAW.filter(x=>x.type===t).length;
+ document.getElementById("pgbreak").innerHTML=`居宅 ${by("居宅")}<br>病院 ${by("病院")}・包括 ${by("包括")}`;
+ document.getElementById("cKyo").textContent=RAW.filter(x=>x.type==="居宅").length;
+ document.getElementById("cByo").textContent=RAW.filter(x=>x.type==="病院").length;
+ document.getElementById("cHok").textContent=RAW.filter(x=>x.type==="包括").length;
+}
+
+// events
+document.getElementById("list").addEventListener("click",e=>{
+ const d=e.target.closest("[data-id]");
+ if(d){const id=d.getAttribute("data-id"); const r=rec(id); r.v=!r.v; save(); render(); return;}
+ const m=e.target.closest("[data-memo]");
+ if(m){const id=m.getAttribute("data-memo"); document.getElementById("m_"+id).classList.toggle("open");}
+});
+document.getElementById("list").addEventListener("input",e=>{
+ const t=e.target.closest("[data-note]");
+ if(t){const id=t.getAttribute("data-note"); rec(id).m=t.value; save();}
+});
+document.getElementById("q").addEventListener("input",e=>{filter.q=e.target.value; render();});
+document.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+ const f=ch.getAttribute("data-f"), v=ch.getAttribute("data-v");
+ filter[f]=v;
+ ch.parentElement.querySelectorAll(`[data-f="${f}"]`).forEach(x=>x.classList.remove("on"));
+ ch.classList.add("on");
+ render();
+}));
+
+document.getElementById("btnBase").addEventListener("click",()=>{
+ origin={lat:BASE.lat,lng:BASE.lng,label:BASE.name+"（拠点）"};
+ document.getElementById("originName").textContent=BASE.name+"（拠点）";
+ render();
+});
+document.getElementById("btnGeo").addEventListener("click",()=>{
+ if(!navigator.geolocation){alert("この端末は位置情報に対応していません。拠点基準で表示します。");return;}
+ document.getElementById("originName").textContent="現在地を取得中…";
+ navigator.geolocation.getCurrentPosition(
+  pos=>{origin={lat:pos.coords.latitude,lng:pos.coords.longitude,label:"現在地"};
+   document.getElementById("originName").textContent="現在地（GPS）"; render();},
+  err=>{
+   let msg="位置情報を取得できませんでした。";
+   if(err.code===1)msg+="ブラウザの位置情報を許可してください。";
+   else if(location.protocol==="file:")msg+="ファイルを直接開くとGPSは使えません。HTTPSで開くと有効になります。";
+   document.getElementById("originName").textContent=BASE.name+"（拠点）";
+   alert(msg+" 拠点基準で表示します。"); render();},
+  {enableHighAccuracy:true,timeout:8000,maximumAge:0});
+});
+
+// route
+let routeN=8;
+function openRoute(){
+ withDist();
+ const cand=filtered().filter(x=>!rec(x.id).v);
+ const arr=cand.slice(0,20).map(x=>({...x}));
+ // nearest-neighbor from origin
+ const ordered=[]; let cur={lat:origin.lat,lng:origin.lng};
+ const pool=arr.slice();
+ while(pool.length&&ordered.length<routeN){
+   let bi=0,bd=1e9;
+   pool.forEach((p,i)=>{const d=hav(cur,{lat:p.lat,lng:p.lng}); if(d<bd){bd=d;bi=i;}});
+   const nx=pool.splice(bi,1)[0]; ordered.push(nx); cur={lat:nx.lat,lng:nx.lng};
+ }
+ const ol=document.getElementById("routeList"); ol.innerHTML="";
+ if(!ordered.length){ol.innerHTML='<div class="empty">対象がありません（未訪問かつ現在のフィルタ内）。</div>';}
+ ordered.forEach(x=>{
+  const r=document.createElement("div"); r.className="r";
+  r.innerHTML=`<div class="n"></div><div class="nm">${x.name}</div><div class="km">${x._d.toFixed(1)}km</div>`;
+  ol.appendChild(r);
+ });
+ document.getElementById("routeNote").textContent=
+  `起点「${origin.label}」から未訪問を近い順に最大${routeN}件。Google無料版の上限に合わせています。`;
+ let url="https://www.google.com/maps/dir/?api=1&travelmode=driving";
+ if(origin.label!=="現在地"||true){url+="&origin="+origin.lat+","+origin.lng;}
+ if(ordered.length){
+  const dest=ordered[ordered.length-1];
+  const way=ordered.slice(0,-1).map(x=>encodeURIComponent(x.navAddr)).join("|");
+  url+="&destination="+encodeURIComponent(dest.navAddr);
+  if(way)url+="&waypoints="+way;
+ }
+ const go=document.getElementById("routeGo");
+ go.href=url; go.style.pointerEvents=ordered.length?"auto":"none"; go.style.opacity=ordered.length?"1":".4";
+ document.getElementById("routeSheet").classList.add("open");
+}
+document.getElementById("btnRoute").addEventListener("click",openRoute);
+document.querySelectorAll("#routeScope button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("#routeScope button").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on"); routeN=parseInt(b.getAttribute("data-n")); openRoute();
+}));
+
+// export
+document.getElementById("btnExport").addEventListener("click",()=>{
+ let rows=[["種別","優先度","名称","地区","住所","TEL","訪問状況","メモ"]];
+ RAW.forEach(x=>{const r=rec(x.id);
+  rows.push([x.type,x.prio||"",x.name,x.zone.split(" ")[0],x.addr,x.tel||"",r.v?"訪問済":"未",(r.m||"").replace(/\n/g," ")]);});
+ const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+ document.getElementById("expText").value=csv;
+ document.getElementById("expSheet").classList.add("open");
+});
+document.getElementById("expCopy").addEventListener("click",async()=>{
+ const t=document.getElementById("expText");
+ try{await navigator.clipboard.writeText(t.value); document.getElementById("expCopy").textContent="コピーしました ✓";
+  setTimeout(()=>document.getElementById("expCopy").textContent="クリップボードにコピー",1500);}
+ catch(e){t.select(); document.execCommand("copy");}
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{
+ b.closest(".sheet").classList.remove("open");
+}));
+document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s)s.classList.remove("open");}));
+
+render();
+</script>
+</body>
+</html>
